@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>О розыске Гэри</title>
+  <meta name="description" content="Сайтеееек + серьёзный текст: Уголовный кодекс РФ, статья 131 — Изнасилование (действующая редакция)." />
+  <style>
+    :root{
+      --bg: #0f0f13;
+      --card: #17171d;
+      --text: #e8e8f0;
+      --muted: #a9aec2;
+      --accent: #7c5cff;
+      --accent-2: #00c2ff;
+      --good: #22c55e;
+      --warn: #f59e0b;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Inter, "Noto Sans", Arial, sans-serif;
+      background: radial-gradient(1200px 600px at 20% -10%, rgba(124,92,255,0.15), transparent),
+                  radial-gradient(1000px 500px at 110% 10%, rgba(0,194,255,0.12), transparent),
+                  var(--bg);
+      color:var(--text);
+      min-height:100svh;
+    }
+    header{
+      position:sticky; top:0; z-index:5;
+      backdrop-filter:saturate(1.3) blur(8px);
+      background:linear-gradient(180deg, rgba(15,15,19,0.85), rgba(15,15,19,0.55));
+      border-bottom:1px solid #23232b;
+    }
+    .wrap{max-width:980px; margin-inline:auto; padding:16px;}
+    .row{display:flex; gap:12px; flex-wrap:wrap; align-items:center}
+    h1{font-size:clamp(28px, 3vw, 40px); margin:0; letter-spacing:.3px}
+    .tag{font-size:12px; color:var(--muted); letter-spacing:.3px}
+
+    .controls{display:flex; gap:8px; flex-wrap:wrap;}
+    button, .linkbtn{
+      appearance:none; border:1px solid #2a2a34; background:linear-gradient(180deg, #24242c, #1b1b22);
+      color:var(--text); padding:10px 14px; border-radius:14px; cursor:pointer; font-weight:600;
+      transition: transform .07s ease, border-color .2s ease, box-shadow .2s ease;
+    }
+    button:hover, .linkbtn:hover{ transform: translateY(-1px); border-color:#3a3a46; box-shadow:0 6px 18px rgba(124,92,255,.15)}
+    button:active{ transform: translateY(0)}
+    .ghost{background:transparent}
+
+    main{padding:24px 0 40px}
+
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0)); border:1px solid #22232c; border-radius:20px; padding:18px;}
+    .law-title{display:flex; align-items:flex-start; justify-content:space-between; gap:12px;}
+    .law-title h2{margin:0 0 6px 0; font-size:clamp(22px,2.2vw,28px)}
+    .law-meta{font-size:13px; color:var(--muted)}
+    .notice{font-size:13px; color:var(--muted); background:#14141a; border:1px dashed #2a2a36; border-radius:12px; padding:10px 12px;}
+
+    article{line-height:1.65; font-size:18px}
+    article p{margin:10px 0}
+    article .part{margin:14px 0;}
+
+    footer{opacity:.9; font-size:13px; color:var(--muted); border-top:1px solid #23232b; padding:16px 0 40px}
+
+    /* Fun extras */
+    .confetti{pointer-events:none; position:fixed; inset:0; overflow:hidden}
+    .dot{position:absolute; width:10px; height:10px; border-radius:50%; opacity:.9; mix-blend-mode:screen}
+    .bananas{--sz: 120px; --rot: 13deg; background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 24 24"><text y="18" font-size="18">🍌</text></svg>'); background-size:var(--sz) var(--sz); transform: rotate(var(--rot));}
+    .cats{--sz: 120px; --rot: -9deg; background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 24 24"><text y="18" font-size="18">😺</text></svg>'); background-size:var(--sz) var(--sz); transform: rotate(var(--rot));}
+    .plain{background:none}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap row" role="navigation" aria-label="Верхняя панель">
+      <div>
+        <h1>О розыске Гэри</h1>
+        <div class="tag">Сайтеееек</div>
+      </div>
+      <div class="controls" style="margin-left:auto">
+        <button id="bgCats" title="Фон: коты">😺 Фон</button>
+        <button id="bgBananas" title="Фон: бананы">🍌 Фон</button>
+        <button id="bgReset" class="ghost" title="Сброс фона">🔄 Сброс</button>
+        <button id="copyBtn" title="Скопировать статью">📋 Копировать</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="card law-title">
+      <div>
+        <h2>Уголовный кодекс Российской Федерации, статья 131 — «Изнасилование»</h2>
+        <div class="law-meta">Действующая редакция (по состоянию на дату публикации сайта). Источник: открытые правовые базы РФ.</div>
+        <p class="notice">⚠️ Тема чувствительная. Рофл — только в оформлении. Сам текст закона приводится без искажений, для информирования. Не является юридической консультацией.</p>
+      </div>
+    </div>
+
+    <article id="law" class="card" aria-label="Текст статьи 131 УК РФ">
+      <div class="part">
+        <strong>1.</strong> Изнасилование, то есть половое сношение с применением насилия или с угрозой его применения к потерпевшей или к другим лицам либо с использованием беспомощного состояния потерпевшей, — наказывается лишением свободы на срок от трех до шести лет.
+      </div>
+      <div class="part">
+        <strong>2.</strong> Изнасилование: <br/>
+        а) совершенное группой лиц, группой лиц по предварительному сговору или организованной группой; <br/>
+        б) соединенное с угрозой убийством или причинением тяжкого вреда здоровью, а также совершенное с особой жестокостью по отношению к потерпевшей или к другим лицам; <br/>
+        в) повлекшее заражение потерпевшей венерическим заболеванием, — <br/>
+        наказывается лишением свободы на срок от четырех до десяти лет с ограничением свободы на срок до двух лет либо без такового.
+      </div>
+      <div class="part">
+        <strong>3.</strong> Изнасилование: <br/>
+        а) несовершеннолетней; <br/>
+        б) повлекшее по неосторожности причинение тяжкого вреда здоровью потерпевшей, заражение ее ВИЧ‑инфекцией или иные тяжкие последствия, — <br/>
+        наказывается лишением свободы на срок от восьми до пятнадцати лет с лишением права занимать определенные должности или заниматься определенной деятельностью на срок до двадцати лет или без такового и с ограничением свободы на срок до двух лет.
+      </div>
+      <div class="part">
+        <strong>4.</strong> Изнасилование: <br/>
+        а) повлекшее по неосторожности смерть потерпевшей; <br/>
+        б) потерпевшей, не достигшей четырнадцатилетнего возраста, — <br/>
+        наказывается лишением свободы на срок от двенадцати до двадцати лет с лишением права занимать определенные должности или заниматься определенной деятельностью на срок до двадцати лет или без такового и с ограничением свободы на срок до двух лет.
+      </div>
+      <div class="part">
+        <strong>5.</strong> Деяния, предусмотренные пунктом «а» части третьей и пунктом «б» части четвертой настоящей статьи, если они: <br/>
+        а) совершены лицом, имеющим судимость за ранее совершенное преступление против половой неприкосновенности несовершеннолетнего; <br/>
+        б) совершены в отношении двух или более несовершеннолетних; <br/>
+        в) сопряжены с совершением другого тяжкого или особо тяжкого преступления против личности, за исключением случаев, предусмотренных пунктом «к» части второй статьи 105 настоящего Кодекса, — <br/>
+        наказываются лишением свободы на срок от пятнадцати до двадцати лет с лишением права занимать определенные должности или заниматься определенной деятельностью на срок до двадцати лет либо пожизненным лишением свободы.
+      </div>
+      <div class="part">
+        <strong>Примечание.</strong> К преступлениям, предусмотренным пунктом «б» части четвертой настоящей статьи, а также пунктом «б» части четвертой статьи 132 настоящего Кодекса, относятся также деяния, подпадающие под признаки преступлений, предусмотренных частями третьей — пятой статьи 134 и частями второй — четвертой статьи 135 настоящего Кодекса, совершенные в отношении лица, не достигшего двенадцатилетнего возраста, поскольку такое лицо в силу возраста находится в беспомощном состоянии, то есть не может понимать характер и значение совершаемых с ним действий.
+      </div>
+    </article>
+
+    <div class="card" style="margin-top:16px">
+      <details>
+        <summary><strong>Пояснение</strong> (раскрыть)</summary>
+        <p>Чтобы избежать неуважительного тона в отношении темы насилия, юмор на этой странице ограничен визуальными эффектами. Текст закона приведен для информирования. За актуальной редакцией сверяйтесь с официальными источниками РФ.</p>
+      </details>
+    </div>
+
+  </main>
+
+  <div class="confetti" aria-hidden="true" id="confetti"></div>
+
+  <footer>
+    <div class="wrap">
+      Источник: открытые правовые базы РФ. Рекомендуем проверять актуальность редакции на официальных ресурсах.
+    </div>
+  </footer>
+
+  <script>
+    // Simple visual fun — safe and subtle
+    const confetti = document.getElementById('confetti');
+    function dropDots(){
+      for(let i=0;i<18;i++){
+        const d=document.createElement('div');
+        d.className='dot';
+        d.style.left=Math.random()*100+'vw';
+        d.style.top='-20px';
+        const size=8+Math.random()*10;
+        d.style.width=d.style.height=size+'px';
+        d.style.background = `linear-gradient(135deg, var(--accent), var(--accent-2))`;
+        confetti.appendChild(d);
+        const dur = 3000 + Math.random()*3000;
+        const start = performance.now();
+        (function anim(t){
+          const p = (t-start)/dur;
+          d.style.transform = `translateY(${p*110}vh) rotate(${p*720}deg)`;
+          d.style.opacity = 1 - p;
+          if(p<1) requestAnimationFrame(anim); else d.remove();
+        })(start);
+      }
+    }
+    setInterval(dropDots, 4000);
+
+    // Background toggles
+    const bgCats=document.getElementById('bgCats');
+    const bgBananas=document.getElementById('bgBananas');
+    const bgReset=document.getElementById('bgReset');
+    function setPattern(cls){
+      document.body.classList.remove('cats','bananas','plain');
+      if(cls) document.body.classList.add(cls);
+    }
+    bgCats.addEventListener('click',()=>setPattern('cats'));
+    bgBananas.addEventListener('click',()=>setPattern('bananas'));
+    bgReset.addEventListener('click',()=>{document.body.classList.remove('cats','bananas','plain');});
+
+    // Copy article
+    const copyBtn=document.getElementById('copyBtn');
+    copyBtn.addEventListener('click', async () =>{
+      const text=document.getElementById('law').innerText;
+      try{ await navigator.clipboard.writeText(text); copyBtn.textContent='✅ Скопировано'; }
+      catch(e){
+        // Fallback
+        const ta=document.createElement('textarea');
+        ta.value=text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+        copyBtn.textContent='✅ Скопировано';
+      }
+      setTimeout(()=>copyBtn.textContent='📋 Копировать', 2500);
+    });
+  </script>
+</body>
+</html>
