@@ -3,8 +3,11 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>О розыске Гэри</title>
-  <meta name="description" content="Сайтеееек + серьёзный текст: Уголовный кодекс РФ, статья 131 — Изнасилование (действующая редакция)." />
+  <title></title>
+  <meta name="description" content="" />
+  <meta property="og:title" content="">
+  <meta property="og:description" content="">
+  <meta property="og:image" content="">
   <style>
     :root{
       --bg: #0f0f13;
@@ -107,7 +110,7 @@
       <div class="part">
         <strong>3.</strong> Изнасилование: <br/>
         а) несовершеннолетней; <br/>
-        б) повлекшее по неосторожности причинение тяжкого вреда здоровью потерпевшей, заражение ее ВИЧ‑инфекцией или иные тяжкие последствия, — <br/>
+        б) повлекшее по неосторожности причинение тяжкого вреда здоровью потерпевшей, заражение ее ВИЧ-инфекцией или иные тяжкие последствия, — <br/>
         наказывается лишением свободы на срок от восьми до пятнадцати лет с лишением права занимать определенные должности или заниматься определенной деятельностью на срок до двадцати лет или без такового и с ограничением свободы на срок до двух лет.
       </div>
       <div class="part">
@@ -175,12 +178,13 @@
     const bgBananas=document.getElementById('bgBananas');
     const bgReset=document.getElementById('bgReset');
     function setPattern(cls){
+      // удаляем фоновые классы — это вернёт исходный фон (radial + var(--bg))
       document.body.classList.remove('cats','bananas','plain');
       if(cls) document.body.classList.add(cls);
     }
     bgCats.addEventListener('click',()=>setPattern('cats'));
     bgBananas.addEventListener('click',()=>setPattern('bananas'));
-    bgReset.addEventListener('click',()=>{document.body.classList.remove('cats','bananas','plain');});
+    bgReset.addEventListener('click',()=>setPattern(null));
 
     // Copy article
     const copyBtn=document.getElementById('copyBtn');
